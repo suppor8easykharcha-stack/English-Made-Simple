@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy English Sentences - Learn English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Section */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 150, 0.05);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #2563eb;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 0 80px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .page-title .subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        
+        .page-title .arabic-subtitle {
+            font-size: 1.3rem;
+            color: #2563eb;
+            font-weight: 500;
+            margin-top: 10px;
+            direction: rtl;
+        }
+        
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .tab-btn.active {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background-color: #bae6fd;
+        }
+        
+        /* Sentence Cards */
+        .sentence-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 150, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 150, 0.1);
+        }
+        
+        .english-sentence {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .pronunciation {
+            color: #475569;
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 1.1rem;
+        }
+        
+        .arabic-translation {
+            font-size: 1.4rem;
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-weight: 500;
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .explanation {
+            color: #64748b;
+            font-size: 1rem;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+        }
+        
+        /* Next Sentence Button */
+        .next-btn-container {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0 30px;
+        }
+        
+        .next-btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        
+        .next-btn:hover {
+            background-color: #1d4ed8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #2563eb;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #2563eb;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .page-title .subtitle {
+                font-size: 1rem;
+            }
+            
+            .page-title .arabic-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .sentence-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .tab-btn {
+                flex-shrink: 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        /* WebView specific adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .english-sentence {
+                font-size: 1.3rem;
+            }
+            
+            .arabic-translation {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Animation for new cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Active category indicator */
+        .category-section {
+            display: none;
+        }
+        
+        .category-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0f2fe;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-language"></i>
+                    <span>EnglishEasy</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sentences.html" class="active">Easy Sentences</a></li>
+                    <li><a href="vocabulary.html">Vocabulary</a></li>
+                    <li><a href="grammar.html">Grammar</a></li>
+                    <li><a href="practice.html">Practice</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="page-title">
+                <h1>Easy English Sentences</h1>
+                <div class="subtitle">Practice simple sentences for daily use</div>
+                <div class="arabic-subtitle">تمرن على جمل إنجليزية سهلة للاستخدام اليومي</div>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="daily">Daily Use Sentences</button>
+                <button class="tab-btn" data-category="student">Student Life Sentences</button>
+                <button class="tab-btn" data-category="work">Work / Office Sentences</button>
+            </div>
+            
+            <!-- Daily Use Sentences -->
+            <section id="daily" class="category-section active">
+                <h2 class="section-title">Daily Use Sentences</h2>
+                <div class="sentence-cards">
+                    <div class="card fade-in">
+                        <div class="english-sentence">How are you today?</div>
+                        <div class="pronunciation">hau ar yoo tuh-day</div>
+                        <div class="arabic-translation">كيف حالك اليوم؟</div>
+                        <div class="explanation">A friendly way to ask about someone's well-being.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">I am going to the market.</div>
+                        <div class="pronunciation">ai am go-ing too thuh mar-ket</div>
+                        <div class="arabic-translation">أنا ذاهب إلى السوق.</div>
+                        <div class="explanation">Use this to tell someone about your plans.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">What time is it?</div>
+                        <div class="pronunciation">wut taim iz it</div>
+                        <div class="arabic-translation">كم الساعة؟</div>
+                        <div class="explanation">Ask this when you want to know the current time.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">The weather is nice today.</div>
+                        <div class="pronunciation">thuh we-thur iz nais tuh-day</div>
+                        <div class="arabic-translation">الطقس جميل اليوم.</div>
+                        <div class="explanation">A simple sentence to talk about the weather.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">I would like some water.</div>
+                        <div class="pronunciation">ai wood laik sum wa-tur</div>
+                        <div class="arabic-translation">أود بعض الماء.</div>
+                        <div class="explanation">A polite way to ask for water.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">See you tomorrow.</div>
+                        <div class="pronunciation">see yoo tu-mor-row</div>
+                        <div class="arabic-translation">أراك غدًا.</div>
+                        <div class="explanation">A common way to say goodbye when you will meet again.</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Student Life Sentences -->
+            <section id="student" class="category-section">
+                <h2 class="section-title">Student Life Sentences</h2>
+                <div class="sentence-cards">
+                    <div class="card fade-in">
+                        <div class="english-sentence">I have a question.</div>
+                        <div class="pronunciation">ai hav uh kwes-chun</div>
+                        <div class="arabic-translation">لدي سؤال.</div>
+                        <div class="explanation">Use this in class when you want to ask something.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">Can you explain this again?</div>
+                        <div class="pronunciation">kan yoo ex-playn this uh-gen</div>
+                        <div class="arabic-translation">هل يمكنك شرح هذا مرة أخرى؟</div>
+                        <div class="explanation">Ask your teacher when you don't understand something.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">I need to study for the exam.</div>
+                        <div class="pronunciation">ai need too stud-ee for the eg-zam</div>
+                        <div class="arabic-translation">أحتاج إلى الدراسة للامتحان.</div>
+                        <div class="explanation">Tell your friends why you can't go out with them.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">What is the homework?</div>
+                        <div class="pronunciation">wut iz thuh home-wurk</div>
+                        <div class="arabic-translation">ما هي الواجبات المنزلية؟</div>
+                        <div class="explanation">Ask your classmate if you missed the homework assignment.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">May I borrow a pen?</div>
+                        <div class="pronunciation">may ai bor-row uh pen</div>
+                        <div class="arabic-translation">هل يمكنني استعارة قلم؟</div>
+                        <div class="explanation">A polite way to ask for a pen in class.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">When is the class finished?</div>
+                        <div class="pronunciation">wen iz thuh klas fin-isht</div>
+                        <div class="arabic-translation">متى تنتهي الحصة؟</div>
+                        <div class="explanation">Ask about the end time of your class.</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Work / Office Sentences -->
+            <section id="work" class="category-section">
+                <h2 class="section-title">Work / Office Basic Sentences</h2>
+                <div class="sentence-cards">
+                    <div class="card fade-in">
+                        <div class="english-sentence">Good morning, how can I help you?</div>
+                        <div class="pronunciation">gud mor-ning, hau kan ai help yoo</div>
+                        <div class="arabic-translation">صباح الخير، كيف يمكنني مساعدتك؟</div>
+                        <div class="explanation">A professional greeting to start a conversation at work.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">I will send the email now.</div>
+                        <div class="pronunciation">ai wil send thee ee-mail nau</div>
+                        <div class="arabic-translation">سأرسل البريد الإلكتروني الآن.</div>
+                        <div class="explanation">Tell your colleague about your immediate action.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">Let's meet at 3 PM.</div>
+                        <div class="pronunciation">lets meet at three pee-em</div>
+                        <div class="arabic-translation">لنلتقي الساعة الثالثة مساءً.</div>
+                        <div class="explanation">Suggest a meeting time to your coworkers.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">The report is ready.</div>
+                        <div class="pronunciation">thuh re-port iz red-ee</div>
+                        <div class="arabic-translation">التقرير جاهز.</div>
+                        <div class="explanation">Inform your manager that you have completed a task.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">Can we discuss this tomorrow?</div>
+                        <div class="pronunciation">kan wee dis-kus this tu-mor-row</div>
+                        <div class="arabic-translation">هل يمكننا مناقشة هذا غدًا؟</div>
+                        <div class="explanation">Ask to postpone a discussion to a later time.</div>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div class="english-sentence">Thank you for your help.</div>
+                        <div class="pronunciation">thank yoo for yor help</div>
+                        <div class="arabic-translation">شكرًا لك على مساعدتك.</div>
+                        <div class="explanation">A polite way to show appreciation to a colleague.</div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="next-btn-container">
+                <button class="next-btn" id="nextSentenceBtn">
+                    <i class="fas fa-random"></i> Next Random Sentence
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EnglishEasy</h3>
+                    <p>Learn English step by step with our easy-to-follow lessons and practical exercises designed for Arabic speakers.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="sentences.html">Easy Sentences</a></li>
+                        <li><a href="vocabulary.html">Vocabulary Builder</a></li>
+                        <li><a href="grammar.html">Grammar Guide</a></li>
+                        <li><a href="practice.html">Practice Exercises</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Learning Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="beginner.html">Beginner Level</a></li>
+                        <li><a href="intermediate.html">Intermediate Level</a></li>
+                        <li><a href="conversation.html">Daily Conversation</a></li>
+                        <li><a href="pronunciation.html">Pronunciation Guide</a></li>
+                        <li><a href="downloads.html">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> support@englisheasy.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Learning Street, Education City</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 EnglishEasy. All rights reserved. | Designed for Arabic Speakers Learning English</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Category tabs functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const categorySections = document.querySelectorAll('.category-section');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and sections
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                categorySections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show the corresponding section
+                const category = button.getAttribute('data-category');
+                document.getElementById(category).classList.add('active');
+            });
+        });
+        
+        // Next Sentence Button - Show random sentence
+        const nextSentenceBtn = document.getElementById('nextSentenceBtn');
+        
+        nextSentenceBtn.addEventListener('click', () => {
+            // Get all cards from active section
+            const activeSection = document.querySelector('.category-section.active');
+            const cards = activeSection.querySelectorAll('.card');
+            
+            if (cards.length === 0) return;
+            
+            // Hide all cards
+            cards.forEach(card => {
+                card.style.display = 'none';
+                card.classList.remove('fade-in');
+            });
+            
+            // Select a random card to show
+            const randomIndex = Math.floor(Math.random() * cards.length);
+            const randomCard = cards[randomIndex];
+            
+            // Show the random card with animation
+            setTimeout(() => {
+                randomCard.style.display = 'block';
+                setTimeout(() => {
+                    randomCard.classList.add('fade-in');
+                }, 10);
+            }, 10);
+            
+            // After a short delay, show all cards again
+            setTimeout(() => {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                });
+            }, 2000);
+        });
+        
+        // Mobile menu toggle (simplified for WebView)
+        const adjustForMobile = () => {
+            if (window.innerWidth <= 768) {
+                // For mobile, we could add a hamburger menu here
+                // For simplicity in WebView, we'll keep the current layout
+            }
+        };
+        
+        // Initial adjustment
+        adjustForMobile();
+        
+        // Adjust on resize
+        window.addEventListener('resize', adjustForMobile);
+    </script>
+</body>
+</html>

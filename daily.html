@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily English Words - Learn English Step by Step</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #3498db;
+            --light-blue: #e8f4fc;
+            --dark-blue: #2980b9;
+            --gray-bg: #f8f9fa;
+            --gray-text: #666;
+            --gray-border: #e0e0e0;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.12);
+            --highlight: #fff9e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+            direction: ltr;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary-blue);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--gray-text);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-blue);
+        }
+        
+        /* Main Content */
+        .hero-section {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: var(--gray-text);
+            margin-bottom: 8px;
+        }
+        
+        .arabic-subtitle {
+            font-size: 20px;
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--gray-border);
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar:focus {
+            border-color: var(--primary-blue);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-text);
+        }
+        
+        /* Cards Layout */
+        .words-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .word-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border: 1px solid var(--gray-border);
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-hover);
+        }
+        
+        .word-of-the-day {
+            background-color: var(--highlight);
+            border-left: 5px solid #f1c40f;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #f1c40f;
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .english-word {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .pronunciation {
+            font-size: 18px;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-top: 20px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            font-size: 14px;
+        }
+        
+        .arabic-text {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 500;
+            margin-bottom: 15px;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        .meaning, .example {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin: 40px 0 60px;
+        }
+        
+        .load-more-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .load-more-btn:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .arabic-subtitle {
+                font-size: 18px;
+            }
+            
+            .words-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        /* WebView specific optimizations */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .word-card {
+                padding: 20px;
+            }
+            
+            .english-word {
+                font-size: 28px;
+            }
+            
+            .search-bar {
+                padding: 12px 15px 12px 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <div class="logo-text">Daily English Words</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#" class="active">Daily Words</a></li>
+                        <li><a href="#">Sentences</a></li>
+                        <li><a href="#">Pronunciation</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="page-title">Daily English Words</h1>
+                <p class="subtitle">Learn new English words every day</p>
+                <p class="arabic-subtitle">تعلم كلمات إنجليزية جديدة كل يوم</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-bar" placeholder="Search for words...">
+                </div>
+            </section>
+            
+            <!-- Words Container -->
+            <div class="words-container">
+                <!-- Word of the Day -->
+                <div class="word-card word-of-the-day">
+                    <div class="badge">Word of the Day</div>
+                    <div class="english-word">Learn</div>
+                    <div class="pronunciation">Larn</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">يتعلم</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">To get knowledge or skill</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">I want to learn English.</div>
+                    <div class="arabic-text">أريد أن أتعلم اللغة الإنجليزية.</div>
+                </div>
+                
+                <!-- Word Card 2 -->
+                <div class="word-card">
+                    <div class="english-word">Apple</div>
+                    <div class="pronunciation">Ap-pul</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">تفاحة</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">A round fruit with red or green skin</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">I eat an apple every day.</div>
+                    <div class="arabic-text">أنا آكل تفاحة كل يوم.</div>
+                </div>
+                
+                <!-- Word Card 3 -->
+                <div class="word-card">
+                    <div class="english-word">Friend</div>
+                    <div class="pronunciation">Frend</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">صديق</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">A person you like and enjoy being with</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">My friend helps me with homework.</div>
+                    <div class="arabic-text">صديقي يساعدني في الواجبات المنزلية.</div>
+                </div>
+                
+                <!-- Word Card 4 -->
+                <div class="word-card">
+                    <div class="english-word">Book</div>
+                    <div class="pronunciation">Bʊk</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">كتاب</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">Pages with writing that you read</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">I read one book every month.</div>
+                    <div class="arabic-text">أقرأ كتابًا واحدًا كل شهر.</div>
+                </div>
+                
+                <!-- Word Card 5 -->
+                <div class="word-card">
+                    <div class="english-word">Water</div>
+                    <div class="pronunciation">Waw-ter</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">ماء</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">Clear liquid you drink</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">Drink water to stay healthy.</div>
+                    <div class="arabic-text">اشرب الماء لتبقى بصحة جيدة.</div>
+                </div>
+                
+                <!-- Word Card 6 -->
+                <div class="word-card">
+                    <div class="english-word">House</div>
+                    <div class="pronunciation">Howss</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">منزل</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">A building where people live</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">My house has three rooms.</div>
+                    <div class="arabic-text">منزلي يحتوي على ثلاث غرف.</div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMore">Load More Words</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Daily English Words</h3>
+                    <p style="color: #bdc3c7; margin-bottom: 20px;">
+                        Learn English step by step with daily words, sentences, and pronunciation guides.
+                    </p>
+                    <p style="color: #bdc3c7;">
+                        Designed specifically for Arabic speakers beginning their English learning journey.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Daily Words</a></li>
+                        <li><a href="#">Sentences</a></li>
+                        <li><a href="#">Pronunciation</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> support@english4arabic.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 8px;"></i> +966 123 456 789</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Riyadh, Saudi Arabia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Daily English Words. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load More functionality
+        document.getElementById('loadMore').addEventListener('click', function() {
+            // Simulate loading more words
+            const wordsContainer = document.querySelector('.words-container');
+            const newWords = [
+                {
+                    english: "School",
+                    pronunciation: "Skool",
+                    arabic: "مدرسة",
+                    meaning: "A place where children learn",
+                    example: "I go to school every morning.",
+                    arabicExample: "أذهب إلى المدرسة كل صباح."
+                },
+                {
+                    english: "Family",
+                    pronunciation: "Fam-lee",
+                    arabic: "عائلة",
+                    meaning: "A group of related people",
+                    example: "My family is very important to me.",
+                    arabicExample: "عائلتي مهمة جدًا بالنسبة لي."
+                },
+                {
+                    english: "Happy",
+                    pronunciation: "Hap-ee",
+                    arabic: "سعيد",
+                    meaning: "Feeling pleasure or joy",
+                    example: "I am happy to see you.",
+                    arabicExample: "أنا سعيد لرؤيتك."
+                }
+            ];
+            
+            // Create and append new word cards
+            newWords.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                card.innerHTML = `
+                    <div class="english-word">${word.english}</div>
+                    <div class="pronunciation">${word.pronunciation}</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Arabic Meaning
+                    </div>
+                    <div class="arabic-text">${word.arabic}</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Simple Meaning
+                    </div>
+                    <div class="meaning">${word.meaning}</div>
+                    
+                    <div class="section-title">
+                        <i class="fas fa-comment"></i> Example Sentence
+                    </div>
+                    <div class="example">${word.example}</div>
+                    <div class="arabic-text">${word.arabicExample}</div>
+                `;
+                
+                wordsContainer.appendChild(card);
+            });
+            
+            // Update button text and disable after loading
+            this.textContent = "More Words Loaded!";
+            this.style.backgroundColor = "#27ae60";
+            this.disabled = true;
+            
+            // Scroll to show new cards
+            setTimeout(() => {
+                this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        });
+        
+        // Search functionality
+        const searchBar = document.querySelector('.search-bar');
+        searchBar.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.word-card');
+            
+            cards.forEach(card => {
+                const englishWord = card.querySelector('.english-word').textContent.toLowerCase();
+                const arabicText = card.querySelector('.arabic-text').textContent;
+                
+                if (englishWord.includes(searchTerm) || arabicText.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
